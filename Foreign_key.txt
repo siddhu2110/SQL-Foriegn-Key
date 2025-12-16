@@ -1,0 +1,64 @@
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \connect root@localhost
+Creating a session to 'root@localhost'
+Fetching schema names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 34 (X protocol)
+Server version: 8.0.43 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  JS > \sql
+Switching to SQL mode... Commands end with ;
+Fetching global names for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  SQL > create database student
+                                 -> ;
+Query OK, 1 row affected (0.0446 sec)
+ MySQL  localhost:33060+ ssl  SQL > create table student_record(stu-id int primary key auto_increment,name varchar(20) not null,email varchar(50) unique;age int check(age>18),clgname varchar(50) not null);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-id int primary key auto_increment,name varchar(20) not null,email varchar(50) u' at line 1
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'age int check(age>18),clgname varchar(50) not null)' at line 1
+ MySQL  localhost:33060+ ssl  SQL > create table student_record(stu_id int primary key auto_increment,name varchar(20) not null,email varchar(50) unique,age int check(age>18),clgname varchar(50) not null);
+ERROR: 1046: No database selected
+ MySQL  localhost:33060+ ssl  SQL > use student;
+Default schema set to `student`.
+Fetching global names, object names from `student` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  student  SQL > create table student_record(stu_id int primary key auto_increment,name varchar(20) not null,email varchar(50) unique,age int check(age>18),clgname varchar(50) not null);
+Query OK, 0 rows affected (0.1107 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > desc student_record;
++---------+-------------+------+-----+---------+----------------+
+| Field   | Type        | Null | Key | Default | Extra          |
++---------+-------------+------+-----+---------+----------------+
+| stu_id  | int         | NO   | PRI | NULL    | auto_increment |
+| name    | varchar(20) | NO   |     | NULL    |                |
+| email   | varchar(50) | YES  | UNI | NULL    |                |
+| age     | int         | YES  |     | NULL    |                |
+| clgname | varchar(50) | NO   |     | NULL    |                |
++---------+-------------+------+-----+---------+----------------+
+5 rows in set (0.0187 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > insert into student_record ("ajay","ajay@gmail.com",22,guru);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"ajay","ajay@gmail.com",22,guru)' at line 1
+ MySQL  localhost:33060+ ssl  student  SQL > insert into student_record (name,email,age,clgname) value("ajay","ajay@gmail.com",22,guru);
+ERROR: 1054: Unknown column 'guru' in 'field list'
+ MySQL  localhost:33060+ ssl  student  SQL > insert into student_record (name,email,age,clgname) value("ajay","ajay@gmail.com",22,"guru");
+Query OK, 1 row affected (0.0254 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > insert into student_record (name,email,age,clgname) value("sanjay","sanjay@gmail.com",22,"gnitc");
+Query OK, 1 row affected (0.0210 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > insert into student_record (name,email,age,clgname) value("saketh","saketh@gmail.com",22,"gnit");
+Query OK, 1 row affected (0.0213 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > select*from student_record;
++--------+--------+------------------+-----+---------+
+| stu_id | name   | email            | age | clgname |
++--------+--------+------------------+-----+---------+
+|      1 | ajay   | ajay@gmail.com   |  22 | guru    |
+|      2 | sanjay | sanjay@gmail.com |  22 | gnitc   |
+|      3 | saketh | saketh@gmail.com |  22 | gnit    |
++--------+--------+------------------+-----+---------+
+3 rows in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > create table marks(id int,name varchar(20));
+Query OK, 0 rows affected (0.0516 sec)
+ MySQL  localhost:33060+ ssl  student  SQL > alter table marks add foreign key(id) references student_record(id);
+ERROR: 3734: Failed to add the foreign key constraint. Missing column 'id' for constraint 'marks_ibfk_1' in the referenced table 'student_record'
+ MySQL  localhost:33060+ ssl  student  SQL > alter table marks add foreign key(id) references student_record(stu_id);
+Query OK, 0 rows affected (0.1184 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  student  SQL > create table mark1(id int,name varchar(20),foreign key(id) references student_record(stu_id));
+Query OK, 0 rows affected (0.0815 sec)
+ MySQL  localhost:33060+ ssl  student  SQL >
